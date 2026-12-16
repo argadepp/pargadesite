@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A detailed, hands-on Kubernetes course: 12 phases, 12 weeks, practical k3d labs, operations, AKS and production troubleshooting.">
+<meta name="theme-color" content="#0d1117">
+<title>Kubernetes Complete Course | Pratik Argade</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="styles/style.css">
+<style>
+:root{--kc-blue:#67b7ff;--kc-cyan:#64e3df;--kc-purple:#b7a1ff;--kc-green:#78e0aa;--kc-orange:#ffbd73;--kc-line:#26394d;--kc-panel:#111d2b}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:#0b111a}
+.kc-hero{position:relative;overflow:hidden;padding:76px 0 58px;background:radial-gradient(ellipse at 80% 12%,rgba(100,227,223,.15),transparent 28%),radial-gradient(ellipse at 12% 85%,rgba(103,183,255,.16),transparent 34%),linear-gradient(135deg,#0d1725,#102944 58%,#0b111a);border-bottom:1px solid var(--kc-line)}
+.kc-hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(103,183,255,.14);border-radius:50%;right:-150px;bottom:-280px;box-shadow:0 0 0 38px rgba(103,183,255,.025),0 0 0 78px rgba(103,183,255,.02)}
+.kc-eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--kc-cyan);font-size:.76rem;letter-spacing:.14em;font-weight:900;text-transform:uppercase}
+.kc-eyebrow:before{content:"";width:25px;height:2px;background:var(--kc-cyan)}
+.kc-hero h1{max-width:850px;font-weight:900;letter-spacing:-.055em;line-height:1.04;font-size:clamp(2.55rem,6vw,4.8rem)}
+.kc-gradient{background:linear-gradient(90deg,#8dcaff,#6ee5df 55%,#c3adff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.kc-hero .lead{max-width:760px;color:#b9c9da;font-size:1.08rem}
+.kc-pill{display:inline-flex;padding:7px 11px;border:1px solid #36516c;border-radius:999px;background:rgba(15,30,46,.75);color:#c7d9ec;font-size:.78rem;font-weight:700}
+.kc-hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.kc-architecture{padding:22px;border-radius:20px;background:rgba(8,17,28,.56);border:1px solid rgba(116,166,211,.28);box-shadow:0 25px 70px rgba(0,0,0,.25)}
+.kc-arch-title{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#a9c6e2;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.kc-control{margin:17px auto 20px;max-width:280px;text-align:center;padding:17px;border:1px solid rgba(183,161,255,.5);border-radius:14px;background:linear-gradient(130deg,rgba(86,66,136,.28),rgba(26,40,64,.85))}
+.kc-control strong{display:block;color:#e0d6ff}.kc-control small{color:#aeb7ca}
+.kc-arrow{text-align:center;color:#6589ab;font-size:1.15rem;line-height:1.1}
+.kc-workers{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
+.kc-worker{padding:13px 5px;text-align:center;border:1px solid rgba(100,227,223,.28);border-radius:12px;background:rgba(22,61,68,.28);color:#bdf7ee;font-weight:800;font-size:.76rem}
+.kc-worker small{display:block;color:#87bdb9;font-size:.65rem;font-weight:600;margin-top:4px}
+.kc-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+.kc-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-1px}
+.kc-metric{padding:18px 20px;background:#101b29;border:1px solid var(--kc-line);border-top:0}
+.kc-metric strong{display:block;color:#f0f6fc;font-size:1.45rem;font-weight:900}.kc-metric span{color:#8ea4bb;font-size:.76rem}
+.kc-shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.kc-sidebar{position:sticky;top:88px;max-height:calc(100vh - 105px);overflow:auto;padding:18px;background:#101a27;border:1px solid var(--kc-line);border-radius:16px}
+.kc-sidebar h2{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:#8ba8c4;margin:0 0 13px}
+.kc-sidebar a{display:flex;gap:10px;align-items:center;text-decoration:none;color:#9fb1c5;padding:7px 8px;border-radius:8px;font-size:.81rem}
+.kc-sidebar a:hover,.kc-sidebar a.active{background:#192c40;color:#bfe4ff}
+.kc-sidebar a span{display:grid;place-items:center;flex:0 0 25px;height:25px;border:1px solid #36506a;border-radius:7px;color:#8cc8ff;font-size:.7rem;font-weight:900}
+.kc-progress{padding:13px;margin-bottom:17px;border:1px solid #2d4b5b;border-radius:12px;background:#102431}
+.kc-progress-head{display:flex;justify-content:space-between;gap:8px;color:#c2e5e6;font-size:.77rem;font-weight:800}
+.kc-progress-track{height:7px;border-radius:99px;background:#263b4d;overflow:hidden;margin-top:9px}
+.kc-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#58a6ff,#64e3df);transition:width .25s ease}
+.kc-section-head{margin-bottom:22px}
+.kc-section-head .kicker{color:var(--kc-cyan);font-size:.76rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.kc-section-head h2{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:900;letter-spacing:-.04em;margin:.25rem 0}
+.kc-section-head p{color:#9eb0c3;max-width:760px;margin:0}
+.kc-phase{position:relative;margin:0 0 22px;padding:25px;border:1px solid #2b4055;border-radius:18px;background:linear-gradient(145deg,rgba(19,32,47,.98),rgba(13,23,35,.98));box-shadow:0 16px 38px rgba(0,0,0,.14)}
+.kc-phase:before{content:"";position:absolute;left:0;top:25px;bottom:25px;width:3px;border-radius:0 4px 4px 0;background:var(--phase,var(--kc-blue))}
+.kc-phase-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.kc-phase-number{display:inline-flex;align-items:center;gap:9px;color:var(--phase,var(--kc-blue));font-size:.75rem;letter-spacing:.13em;font-weight:900;text-transform:uppercase}
+.kc-phase h3{margin:7px 0 8px;font-size:1.45rem;font-weight:900;color:#f0f6fc;letter-spacing:-.025em}
+.kc-phase-intro{color:#a9bacb;max-width:900px;margin:0 0 17px}
+.kc-level{white-space:nowrap;border:1px solid #3c536b;padding:5px 9px;border-radius:999px;color:#adc7df;font-size:.69rem;font-weight:800}
+.kc-topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0 19px}
+.kc-topic{padding:11px 12px;background:#101c2a;border:1px solid #263d54;border-radius:10px;min-height:64px}
+.kc-topic strong{display:block;color:#d7e7f6;font-size:.81rem}.kc-topic span{display:block;color:#849bb2;font-size:.7rem;line-height:1.4;margin-top:3px}
+.kc-step-title{display:flex;align-items:center;gap:9px;margin:20px 0 10px;color:#e2effb;font-size:.92rem;font-weight:900}
+.kc-step-title:before{content:"";width:18px;height:2px;background:var(--phase,var(--kc-blue))}
+.kc-steps{list-style:none;padding:0;margin:0;counter-reset:kcstep}
+.kc-steps li{counter-increment:kcstep;position:relative;padding:0 0 15px 43px;color:#b2c1d0;font-size:.88rem}
+.kc-steps li:before{content:counter(kcstep,decimal-leading-zero);position:absolute;left:0;top:0;display:grid;place-items:center;width:30px;height:28px;border:1px solid #35516b;border-radius:8px;background:#132438;color:#9bd0ff;font-size:.68rem;font-weight:900}
+.kc-steps li strong{color:#edf5fc}.kc-steps li:last-child{padding-bottom:0}
+.kc-code{position:relative;margin:12px 0 16px;background:#080f18;border:1px solid #27394c;border-radius:12px;overflow:hidden}
+.kc-code-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#111e2d;border-bottom:1px solid #26394b;color:#8da8c2;font-size:.7rem;font-weight:800}
+.kc-code button{border:1px solid #3a5874;background:#182b3e;color:#bfe1ff;border-radius:7px;padding:4px 9px;font-size:.7rem;font-weight:800}
+.kc-code button:hover{background:#25415d}
+.kc-code pre{margin:0;padding:15px;overflow:auto;color:#c5e4ff;font-size:.78rem;line-height:1.65}
+.kc-code pre code{background:none;color:inherit;padding:0}
+.kc-callout{display:flex;gap:12px;padding:14px 15px;border-radius:11px;margin:14px 0;background:#132534;border:1px solid #2c5260;color:#a9cbd1;font-size:.83rem}
+.kc-callout strong{color:#c8f4ee}.kc-callout.warn{background:#2b2116;border-color:#62482b;color:#e5c8a4}.kc-callout.warn strong{color:#ffd9a9}
+.kc-verify{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.kc-verify>div{padding:13px 14px;border-radius:11px;border:1px solid #2b4654;background:#10232b}
+.kc-verify strong{display:block;color:#a9eadc;font-size:.77rem;margin-bottom:5px}
+.kc-verify p{font-size:.78rem;margin:0;color:#a9bcca}
+.kc-check{display:flex;gap:9px;align-items:flex-start;margin-top:15px;padding-top:13px;border-top:1px solid #263b50;color:#aebfd0;font-size:.8rem}
+.kc-check input{margin-top:4px;accent-color:#64e3df;width:16px;height:16px;flex:0 0 auto}
+.kc-check label{cursor:pointer}
+.kc-week-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kc-week{padding:15px;border-radius:12px;border:1px solid #2a4057;background:#111e2c}
+.kc-week b{display:block;color:#91caff;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.kc-week strong{display:block;color:#e1edf9;margin:5px 0;font-size:.88rem}
+.kc-week span{display:block;color:#91a6bb;font-size:.76rem}
+.kc-project{padding:24px;border:1px solid #35536d;border-radius:18px;background:radial-gradient(ellipse at 100% 0,rgba(100,227,223,.12),transparent 42%),linear-gradient(140deg,#12283a,#101b29)}
+.kc-project h3{font-size:1.5rem;font-weight:900}.kc-project li{color:#bed0e1;margin-bottom:7px}
+.kc-resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.kc-resource{padding:14px;border:1px solid #2b4055;border-radius:12px;background:#111e2c}
+.kc-resource a{font-weight:800;text-decoration:none}.kc-resource p{color:#92a8bd;font-size:.77rem;margin:5px 0 0}
+.kc-backtop{position:fixed;right:20px;bottom:20px;z-index:10;border:1px solid #3e607c;border-radius:50%;width:43px;height:43px;background:#14283c;color:#c5e4ff;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 25px #0006}
+@media(max-width:1100px){.kc-shell{grid-template-columns:220px minmax(0,1fr);gap:20px}.kc-topic-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){.kc-hero-grid{grid-template-columns:1fr}.kc-architecture{max-width:520px}.kc-shell{grid-template-columns:1fr}.kc-sidebar{position:relative;top:auto;max-height:none}.kc-sidebar nav{display:grid;grid-template-columns:repeat(2,1fr)}.kc-metrics{grid-template-columns:repeat(2,1fr)}.kc-week-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.kc-hero{padding:55px 0 40px}.kc-phase{padding:19px}.kc-phase-top{display:block}.kc-level{display:inline-block;margin-top:4px}.kc-topic-grid{grid-template-columns:1fr}.kc-verify,.kc-resource-grid{grid-template-columns:1fr}.kc-sidebar nav{grid-template-columns:1fr 1fr}.kc-week-grid{grid-template-columns:1fr 1fr}.kc-metric{padding:14px}.kc-metric strong{font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+ <div class="container"><a class="navbar-brand fw-bold" href="index.html">Pratik Argade<span class="text-info">.</span></a>
+ <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#kcNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+ <div class="collapse navbar-collapse" id="kcNav"><ul class="navbar-nav ms-auto gap-lg-2">
+ <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link active" href="kubernetes-course.html">Kubernetes Course</a></li><li class="nav-item"><a class="nav-link" href="kubernetes-learning-path.html">Roadmap</a></li><li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+ </ul></div></div>
+</nav>
+<header class="kc-hero" id="top">
+ <div class="container"><div class="kc-hero-grid">
+  <div><span class="kc-eyebrow">THE PRACTICAL KUBERNETES ACADEMY</span>
+   <h1 class="mt-3">From first <span class="kc-gradient">Pod</span> to production platform.</h1>
+   <p class="lead mt-3">A step-by-step Kubernetes course built around the 12 phases in the course outline. Learn the concepts, run the commands, break things safely, troubleshoot them and finish with a production-style Java application project.</p>
+   <div class="d-flex flex-wrap gap-2 mt-3"><span class="kc-pill">12 learning phases</span><span class="kc-pill">12-week study plan</span><span class="kc-pill">k3d hands-on labs</span><span class="kc-pill">AKS + operations</span></div>
+   <div class="kc-hero-actions"><a class="btn btn-primary btn-lg" href="#course-start">Start learning ↓</a><a class="btn btn-outline-light btn-lg" href="#capstone">View final project</a></div>
+  </div>
+  <div class="kc-architecture" aria-label="Kubernetes cluster architecture illustration">
+   <div class="kc-arch-title"><span>Inside a Kubernetes cluster</span><span>01 / 12</span></div>
+   <div class="kc-control"><strong>CONTROL PLANE</strong><small>API Server · etcd · Scheduler · Controllers</small></div>
+   <div class="kc-arrow">⇣ desired state · scheduling · reconciliation ⇣</div>
+   <div class="kc-workers"><div class="kc-worker">WORKER 01<small>kubelet · runtime · Pods</small></div><div class="kc-worker">WORKER 02<small>kubelet · runtime · Pods</small></div><div class="kc-worker">WORKER 03<small>kubelet · runtime · Pods</small></div></div>
+   <div class="mt-3 text-center small" style="color:#829cb4">kubectl → API → controllers → scheduled workloads</div>
+  </div>
+ </div></div>
+</header>
+<div class="container"><div class="kc-metrics">
+ <div class="kc-metric"><strong>12</strong><span>phases from foundations to incidents</span></div><div class="kc-metric"><strong>60%</strong><span>recommended time spent practising</span></div><div class="kc-metric"><strong>12</strong><span>weeks in the suggested timeline</span></div><div class="kc-metric"><strong>1</strong><span>integrated capstone project</span></div>
+</div></div>
+
+<main class="container py-5" id="course-start">
+ <div class="kc-shell">
+  <aside class="kc-sidebar">
+   <div class="kc-progress"><div class="kc-progress-head"><span>YOUR COURSE PROGRESS</span><span id="kcProgressText">0 / 12</span></div><div class="kc-progress-track"><div class="kc-progress-fill" id="kcProgressFill"></div></div><div class="small mt-2" style="color:#8caeb9">Tick a phase after completing its lab. Progress is saved in this browser.</div></div>
+   <h2>Jump to a phase</h2>
+   <nav>
+    <a href="#phase-01"><span>01</span>Prerequisites</a><a href="#phase-02"><span>02</span>Fundamentals</a><a href="#phase-03"><span>03</span>Core objects</a><a href="#phase-04"><span>04</span>Networking</a><a href="#phase-05"><span>05</span>Storage</a><a href="#phase-06"><span>06</span>Deployments</a><a href="#phase-07"><span>07</span>Security</a><a href="#phase-08"><span>08</span>Administration</a><a href="#phase-09"><span>09</span>Monitoring</a><a href="#phase-10"><span>10</span>Advanced tools</a><a href="#phase-11"><span>11</span>Azure AKS</a><a href="#phase-12"><span>12</span>Production scenarios</a><a href="#study-plan"><span>↗</span>12-week plan</a><a href="#capstone"><span>★</span>Final project</a>
+   </nav>
+   <div class="mt-3 pt-3 border-top" style="border-color:#2c4054!important"><a href="kubernetes-learning-path.html" class="small">Open the short roadmap →</a><br><a href="blogs/kubernetes-configmaps-secrets-k3d.html" class="small">Open ConfigMaps & Secrets lab →</a></div>
+  </aside>
+
+  <div>
+   <div class="kc-section-head"><div class="kicker">How to use this course</div><h2>Learn it. Build it. Prove it.</h2><p>Follow the phases in order. For each topic, write down the concept, apply it in a disposable environment, inspect the result and record what you learned. The examples assume you already have a working k3d cluster for the local labs.</p></div>
+   <div class="kc-callout"><div>✦</div><div><strong>Lab safety rule:</strong> k3d is the default playground for Pods, Deployments, Services, configuration, storage experiments and many observability exercises. Use a separate disposable VM-based kubeadm lab for host-level cluster installation, control-plane certificate work and etcd backup/restore. Use an Azure test subscription for AKS. Never practise destructive recovery commands against a work or production cluster.</div></div>
+
+   <section class="kc-phase" id="phase-01" style="--phase:#7fc6ff">
+    <div class="kc-phase-top"><div><div class="kc-phase-number">PHASE 01 · FOUNDATION</div><h3>Prerequisites: prepare your engineering toolkit</h3></div><span class="kc-level">Beginner</span></div>
+    <p class="kc-phase-intro">Before learning Kubernetes, become comfortable with the operating system, network behaviour, YAML, source control, containers and image registries. These skills help you diagnose whether a failure is in the application, image, network or cluster.</p>
+    <div class="kc-topic-grid">
+     <div class="kc-topic"><strong>Linux</strong><span>Commands, directories, file ownership and permissions</span></div><div class="kc-topic"><strong>Networking</strong><span>IP, DNS, ports, TCP/IP, HTTP and HTTPS</span></div><div class="kc-topic"><strong>YAML</strong><span>Indentation, mappings, lists and nested structures</span></div><div class="kc-topic"><strong>Git</strong><span>Clone, status, commit, push and pull</span></div><div class="kc-topic"><strong>Docker</strong><span>Images, containers, Dockerfiles and logs</span></div><div class="kc-topic"><strong>Container registry</strong><span>Repositories, tags, authentication and image push/pull</span></div>
+    </div>
+    <div class="kc-step-title">Step-by-step learning and practice</div>
+    <ol class="kc-steps">
+     <li><strong>Navigate Linux confidently.</strong> Practise <code>pwd</code>, <code>ls -la</code>, <code>cd</code>, <code>mkdir</code>, <code>touch</code>, <code>cp</code>, <code>mv</code>, <code>cat</code>, <code>less</code>, <code>grep</code> and <code>find</code>. Know where logs and application files are stored.</li>
+     <li><strong>Understand permissions and processes.</strong> Inspect permissions with <code>ls -l</code>, change them using <code>chmod</code>, inspect ownership using <code>chown</code>, and inspect processes with <code>ps</code> and <code>top</code>. Explain why a process might fail to read a mounted file.</li>
+     <li><strong>Test network paths.</strong> Use <code>ip addr</code> and <code>ip route</code> for local networking, <code>nslookup</code> or <code>dig</code> for DNS, <code>curl -I https://example.com</code> for HTTP response headers and <code>nc -vz HOST PORT</code> to test TCP connectivity.</li>
+     <li><strong>Write and validate YAML.</strong> Create a file with nested mappings and lists. Keep indentation consistent, quote strings when needed and check that list items align under their parent key.</li>
+     <li><strong>Practise a Git workflow.</strong> Clone a repository, create a feature branch, edit a file, run <code>git status</code>, <code>git diff</code>, commit it, push it and pull the latest changes. Add local credentials and generated files to <code>.gitignore</code>.</li>
+     <li><strong>Build a container image.</strong> Create a small Dockerfile for a static Nginx page, build the image, run a container, map a port, inspect logs and remove the container. Understand the difference between an image and a running container.</li>
+     <li><strong>Publish and retrieve an image.</strong> Tag the image with a registry/repository name, authenticate securely, push it, then pull the same tag. Learn why mutable tags such as <code>latest</code> are less predictable than versioned tags.</li>
+    </ol>
+    <div class="kc-code"><div class="kc-code-head"><span>QUICK PRACTICE · INSPECT A RUNNING CONTAINER</span><button type="button" data-copy>Copy</button></div><pre><code>docker build -t demo-web:v1 .
+docker run -d --name demo-web -p 8080:80 demo-web:v1
+docker ps
+docker logs demo-web
+curl -I http://localhost:8080
+docker rm -f demo-web</code></pre></div>
+    <div class="kc-verify"><div><strong>YOU SHOULD BE ABLE TO EXPLAIN</strong><p>What DNS resolves, how a TCP port is tested, what an image tag identifies and how a file permission affects a process.</p></div><div><strong>PHASE DELIVERABLE</strong><p>A Git repository containing a Dockerfile, a small web page and a short README with build/run/push instructions. Do not commit registry tokens.</p></div></div>
+    <div class="kc-check"><input type="checkbox" id="done-01" data-phase="01"><label for="done-01">I completed the foundation exercises and can build and publish a container image.</label></div>
+   </section>
+
+   <section class="kc-phase" id="phase-02" style="--phase:#80d8d1">
+    <div class="kc-phase-top"><div><div class="kc-phase-number">PHASE 02 · UNDERSTAND THE PLATFORM</div><h3>Kubernetes fundamentals and architecture</h3></div><span class="kc-level">Beginner → Intermediate</span></div>
+    <p class="kc-phase-intro">Understand why Kubernetes exists, what the control plane does, what runs on worker nodes and how a declarative request becomes a running workload.</p>
+    <div class="kc-topic-grid">
+     <div class="kc-topic"><strong>Why Kubernetes?</strong><span>Desired state, scheduling, self-healing and scaling</span></div><div class="kc-topic"><strong>Control plane</strong><span>Central API and cluster coordination</span></div><div class="kc-topic"><strong>API Server</strong><span>Entry point for Kubernetes API requests</span></div><div class="kc-topic"><strong>etcd</strong><span>Consistent key-value store for cluster state</span></div><div class="kc-topic"><strong>Scheduler</strong><span>Chooses a suitable node for unscheduled Pods</span></div><div class="kc-topic"><strong>Controller Manager</strong><span>Controllers reconcile observed and desired state</span></div><div class="kc-topic"><strong>Kubelet</strong><span>Node agent that makes assigned Pods run</span></div><div class="kc-topic"><strong>Container runtime</strong><span>Runs containers through the CRI integration</span></div><div class="kc-topic"><strong>kubectl</strong><span>Command-line client for the Kubernetes API</span></div>
+    </div>
+    <div class="kc-step-title">Step-by-step learning and practice</div>
+    <ol class="kc-steps">
+     <li><strong>Draw the request path.</strong> Start at <code>kubectl</code>, follow the request to the API Server, explain where cluster state is stored, how the scheduler selects a node and how the kubelet asks the runtime to start containers.</li>
+     <li><strong>Check your current context before changing anything.</strong> Run <code>kubectl config current-context</code>, <code>kubectl config get-contexts</code> and <code>kubectl cluster-info</code>. Confirm that commands target your local k3d context, not a shared cluster.</li>
+     <li><strong>Inspect nodes and namespaces.</strong> Run <code>kubectl get nodes -o wide</code>, <code>kubectl describe node NODE_NAME</code> and <code>kubectl get namespaces</code>. Review node conditions, labels, capacity and allocatable resources.</li>
+     <li><strong>Explore the API.</strong> Run <code>kubectl api-resources</code>, <code>kubectl get --raw='/readyz?verbose'</code> and <code>kubectl explain pod.spec</code>. Learn how to discover a resource and inspect its schema without guessing field names.</li>
+     <li><strong>Use a controlled experiment.</strong> Create a simple Pod and watch it with <code>kubectl get pods -w</code>. Describe it, inspect events and delete it. Relate the visible status transitions to scheduling and node-level work.</li>
+     <li><strong>Compare environments.</strong> Identify which components are managed by k3d/K3s in your local lab and which responsibilities would be handled by a managed control plane in a cloud Kubernetes service.</li>
+    </ol>
+    <div class="kc-code"><div class="kc-code-head"><span>QUICK PRACTICE · CLUSTER INVENTORY</span><button type="button" data-copy>Copy</button></div><pre><code>kubectl config current-context
+kubectl cluster-info
+kubectl get nodes -o wide
+kubectl get namespaces
+kubectl api-resources
+kubectl get --raw='/readyz?verbose'</code></pre></div>
+    <div class="kc-callout"><div>◎</div><div><strong>Think like an operator:</strong> Kubernetes continuously reconciles desired state. A Deployment does not directly “keep a container alive”; it creates and manages ReplicaSets, which maintain the desired Pod count. Practise explaining each hand-off.</div></div>
+    <div class="kc-verify"><div><strong>YOU SHOULD BE ABLE TO EXPLAIN</strong><p>The purpose of API Server, etcd, Scheduler, Controller Manager, kubelet and container runtime.</p></div><div><strong>PHASE DELIVERABLE</strong><p>A one-page cluster architecture diagram and a command log showing your cluster, nodes, API resources and readiness checks.</p></div></div>
+    <div class="kc-check"><input type="checkbox" id="done-02" data-phase="02"><label for="done-02">I can describe the control-plane and worker-node request flow and inspect my k3d cluster.</label></div>
+   </section>
+
+   <section class="kc-phase" id="phase-03" style="--phase:#b4a0ff">
+    <div class="kc-phase-top"><div><div class="kc-phase-number">PHASE 03 · WORKLOAD BUILDING BLOCKS</div><h3>Kubernetes core objects</h3></div><span class="kc-level">Intermediate</span></div>
+    <p class="kc-phase-intro">Learn the objects used to organise, run, identify, expose and configure applications. The key mental model is declarative: write the desired state in YAML, apply it and inspect what the controllers create.</p>
+    <div class="kc-topic-grid">
+     <div class="kc-topic"><strong>Pods</strong><span>Smallest schedulable workload unit</span></div><div class="kc-topic"><strong>Namespaces</strong><span>Logical grouping and scope for resources</span></div><div class="kc-topic"><strong>ReplicaSets</strong><span>Maintain the requested number of Pods</span></div><div class="kc-topic"><strong>Deployments</strong><span>Manage stateless releases and ReplicaSets</span></div><div class="kc-topic"><strong>Services</strong><span>Stable network identity for selected Pods</span></div><div class="kc-topic"><strong>Labels / selectors</strong><span>Connect controllers and services to resources</span></div><div class="kc-topic"><strong>Annotations</strong><span>Attach non-selector metadata</span></div><div class="kc-topic"><strong>ConfigMaps / Secrets</strong><span>Separate runtime configuration from images</span></div><div class="kc-topic"><strong>Requests / limits</strong><span>Scheduling reservations and resource ceilings</span></div>
+    </div>
+    <div class="kc-step-title">Step-by-step lab · deploy Nginx into your k3d cluster</div>
+    <ol class="kc-steps">
+     <li><strong>Create a dedicated namespace.</strong> Keep this course's resources separate from other workloads and verify it exists.</li>
+     <li><strong>Create a Pod from YAML.</strong> Set a name, namespace, image and container port. Apply the file, then use <code>get</code>, <code>describe</code> and <code>logs</code> to inspect it.</li>
+     <li><strong>Replace the standalone Pod with a Deployment.</strong> Set three replicas and a versioned image. Watch the ReplicaSet create Pods. Learn why you normally manage stateless Pods through a Deployment rather than creating them individually.</li>
+     <li><strong>Test self-healing and scaling.</strong> Delete one Pod and watch the Deployment restore the replica count. Scale to four replicas and then return to three.</li>
+     <li><strong>Add labels and selectors deliberately.</strong> Inspect labels on Pods and the Deployment selector. Create a Service whose selector matches the Pod labels. Change a test label and observe what happens when the selector no longer matches.</li>
+     <li><strong>Use annotations for operational metadata.</strong> Add an owner, change reference or release note annotation. Confirm that annotations are metadata and are not used as a Service selector.</li>
+     <li><strong>Externalise configuration.</strong> Create a ConfigMap for a non-sensitive setting and a Secret for demo-only sensitive-looking data. Mount or expose them using the appropriate environment or volume mechanism. Do not store real credentials in a public Git repository.</li>
+     <li><strong>Set requests and limits.</strong> Add CPU and memory requests/limits to the container. Inspect the resulting Pod specification and node resource accounting. Learn that requests influence scheduling while limits constrain usage.</li>
+    </ol>
+    <div class="kc-code"><div class="kc-code-head"><span>MANIFEST · NAMESPACE + DEPLOYMENT + SERVICE</span><button type="button" data-copy>Copy</button></div><pre><code>apiVersion: v1
+kind: Namespace
+metadata:
+  name: kube-course
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: kube-course
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports:
+            - name: http
+              containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: kube-course
+spec:
+  selector:
+    app: web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+  type: ClusterIP</code></pre></div>
+    <div class="kc-code"><div class="kc-code-head"><span>COMMANDS · APPLY, SCALE, INSPECT AND TEST</span><button type="button" data-copy>Copy</button></div><pre><code>kubectl apply -f core-objects.yaml
+kubectl get all -n kube-course -o wide
+kubectl describe deployment web -n kube-course
+kubectl scale deployment/web --replicas=4 -n kube-course
+kubectl get pods -n kube-course -w
+kubectl delete pod POD_NAME -n kube-course
+kubectl get endpointslices -n kube-course
+kubectl port-forward service/web 8080:80 -n kube-course
+# In another terminal:
+curl -I http://localhost:8080</code></pre></div>
+    <div class="kc-callout"><div>↗</div><div><strong>Deep-dive lab already available:</strong> Continue with the dedicated <a href="blogs/kubernetes-configmaps-secrets-k3d.html">ConfigMaps & Secrets with Nginx on k3d</a> guide for mounted HTML, configuration reload behaviour, subPath, immutable ConfigMaps and secret-management patterns.</div></div>
+    <div class="kc-verify"><div><strong>VERIFY SUCCESS</strong><p>Three Ready replicas, a Service with endpoints, a working HTTP response and a Pod recreated after deletion.</p></div><div><strong>PHASE DELIVERABLE</strong><p>Commit namespace, Deployment, Service, ConfigMap and Secret templates to Git. Keep any actual secret values outside source control.</p></div></div>
+    <div class="kc-check"><input type="checkbox" id="done-03" data-phase="03"><label for="done-03">I deployed, scaled, exposed and configured an application using core Kubernetes objects.</label></div>
+   </section>
+
+   <section class="kc-phase" id="phase-04" style="--phase:#66d9d0">
+    <div class="kc-phase-top"><div><div class="kc-phase-number">PHASE 04 · TRAFFIC FLOW</div><h3>Kubernetes networking</h3></div><span class="kc-level">Intermediate</span></div>
+    <p class="kc-phase-intro">Understand how Pods communicate, how Services find their backends, how DNS resolves service names and how traffic enters the cluster through NodePort, LoadBalancer or Ingress.</p>
+    <div class="kc-topic-grid">
+     <div class="kc-topic"><strong>Network model</strong><span>Pod IPs and cluster network connectivity</span></div><div class="kc-topic"><strong>Pod-to-Pod</strong><span>Direct workload communication paths</span></div><div class="kc-topic"><strong>ClusterIP</strong><span>Internal stable virtual Service IP</span></div><div class="kc-topic"><strong>NodePort</strong><span>Expose a Service on a node port</span></div><div class="kc-topic"><strong>LoadBalancer</strong><span>External load-balancer integration</span></div><div class="kc-topic"><strong>Ingress</strong><span>HTTP/HTTPS host and path routing rules</span></div><div class="kc-topic"><strong>Ingress Controller</strong><span>Implements and processes Ingress rules</span></div><div class="kc-topic"><strong>CoreDNS</strong><span>Service and Pod DNS discovery</span></div><div class="kc-topic"><strong>NetworkPolicy / CNI</strong><span>Traffic policy and network implementation</span></div>
+    </div>
+    <div class="kc-step-title">Step-by-step lab · trace a request through the cluster</div>
+    <ol class="kc-steps">
+     <li><strong>Inspect Pod addresses.</strong> Run <code>kubectl get pods -o wide -n kube-course</code>. Note that Pod IPs are not a stable application endpoint because Pods can be replaced.</li>
+     <li><strong>Test Pod-to-Pod connectivity.</strong> Create a temporary diagnostic Pod in the same namespace and make an HTTP request to the Service DNS name. Use tools present in the diagnostic image, or create a dedicated debug image if DNS/network tools are missing.</li>
+     <li><strong>Understand ClusterIP.</strong> Inspect the Service and its EndpointSlices. Confirm that the Service selector matches the labels on Ready Pods. Use <code>kubectl port-forward</code> for a simple local test.</li>
+     <li><strong>Practise NodePort.</strong> Change a test Service to NodePort and inspect the assigned port. In k3d, host access also depends on the port mappings configured when the k3d cluster was created; a NodePort alone does not automatically publish a host port.</li>
+     <li><strong>Understand LoadBalancer.</strong> Inspect the Service status and events. Learn which load-balancer implementation your environment provides. Local k3d behaviour is not identical to a cloud provider's external load balancer.</li>
+     <li><strong>Install an Ingress Controller.</strong> Choose a controller compatible with your cluster, install it using that project's current installation guidance, verify its Pods and Service, then create an Ingress resource with an explicit <code>ingressClassName</code>.</li>
+     <li><strong>Route by hostname and path.</strong> Send requests with a host header and confirm the controller routes traffic to the correct Service. Test a valid path and a deliberately unmatched path.</li>
+     <li><strong>Test CoreDNS.</strong> Resolve a Service name from a temporary Pod. Inspect the CoreDNS Pods and logs if name resolution fails. Understand the namespace-qualified form <code>service.namespace.svc.cluster.local</code>.</li>
+     <li><strong>Explore NetworkPolicy and CNI.</strong> Identify the CNI used by your cluster. Apply a simple default-deny policy only in the isolated lab, then add an allow rule and verify traffic before and after the change.</li>
+    </ol>
+    <div class="kc-code"><div class="kc-code-head"><span>COMMANDS · DIAGNOSE SERVICE AND DNS</span><button type="button" data-copy>Copy</button></div><pre><code>kubectl get pods -o wide -n kube-course
+kubectl get svc -n kube-course
+kubectl get endpointslices -n kube-course
+kubectl describe svc web -n kube-course
+kubectl run dns-check -n kube-course --image=busybox:1.36 --restart=Never -- sleep 3600
+kubectl exec -it dns-check -n kube-course -- nslookup web
+kubectl exec -it dns-check -n kube-course -- wget -qO- http://web
+kubectl delete pod dns-check -n kube-course</code></pre></div>
+    <div class="kc-callout warn"><div>!</div><div><strong>Common networking trap:</strong> A Service with no endpoints is often a selector/readiness problem, not a firewall problem. Check labels, selectors, Pod readiness and EndpointSlices before changing network settings.</div></div>
+    <div class="kc-verify"><div><strong>VERIFY SUCCESS</strong><p>Resolve Service DNS, reach the ClusterIP Service, explain NodePort/LoadBalancer differences and route HTTP through your chosen Ingress controller.</p></div><div><strong>PHASE DELIVERABLE</strong><p>A simple traffic diagram showing client → ingress controller → Service → Pod, plus a troubleshooting note for DNS and empty endpoints.</p></div></div>
+    <div class="kc-check"><input type="checkbox" id="done-04" data-phase="04"><label for="done-04">I can trace service traffic and troubleshoot DNS, selectors, Ingress and network policies.</label></div>
+   </section>
+
+   <section class="kc-phase" id="phase-05" style="--phase:#ffbd73">
+    <div class="kc-phase-top"><div><div class="kc-phase-number">PHASE 05 · DATA LIFECYCLE</div><h3>Kubernetes storage management</h3></div><span class="kc-level">Intermediate</span></div>
+    <p class="kc-phase-intro">Understand how a container's writable layer differs from persistent data. Learn how a workload requests storage, how a volume is mounted and how storage is provisioned by a StorageClass and CSI driver.</p>
+    <div class="kc-topic-grid">
+     <div class="kc-topic"><strong>Volumes</strong><span>Attach storage into a Pod filesystem</span></div><div class="kc-topic"><strong>PersistentVolume</strong><span>Cluster representation of storage capacity</span></div><div class="kc-topic"><strong>PersistentVolumeClaim</strong><span>Application request for storage</span></div><div class="kc-topic"><strong>StorageClass</strong><span>Storage type and provisioning policy</span></div><div class="kc-topic"><strong>Dynamic provisioning</strong><span>Create storage in response to a claim</span></div><div class="kc-topic"><strong>Access modes</strong><span>ReadWriteOnce, ReadOnlyMany, ReadWriteMany</span></div><div class="kc-topic"><strong>Persistent storage</strong><span>Data survives container/Pod replacement</span></div><div class="kc-topic"><strong>CSI</strong><span>Standard interface for storage drivers</span></div>
+    </div>
+    <div class="kc-step-title">Step-by-step lab · prove data survives a Pod replacement</div>
+    <ol class="kc-steps">
+     <li><strong>Inspect available storage.</strong> Run <code>kubectl get storageclass</code> and <code>kubectl get pv,pvc -A</code>. Identify the default StorageClass and learn which provisioner backs it. Do not assume every local cluster has the same setup.</li>
+     <li><strong>Create a PVC.</strong> Request a small amount of storage and use a StorageClass supported by your lab. If a default class exists, you can omit <code>storageClassName</code>; otherwise set it to the actual class name.</li>
+     <li><strong>Wait for binding.</strong> Watch the PVC status. If it remains Pending, inspect events and compare requested size, access mode and StorageClass availability.</li>
+     <li><strong>Mount the claim.</strong> Attach the PVC to a test Pod at a directory such as <code>/data</code>. Write a timestamped test file into the mounted directory.</li>
+     <li><strong>Delete and recreate the Pod.</strong> Keep the PVC. Create a replacement Pod that mounts the same claim and read the file. Explain why the data remains even though the original Pod was deleted.</li>
+     <li><strong>Compare access modes.</strong> Study what the access modes mean for attachment and read/write semantics. Do not assume an access mode guarantees a particular multi-node filesystem behaviour.</li>
+     <li><strong>Explore CSI and dynamic provisioning.</strong> Inspect PV details and the provisioner. Map the Kubernetes claim to the storage driver and underlying storage asset.</li>
+     <li><strong>Plan cleanup safely.</strong> Inspect the PV reclaim policy before deleting a PVC. Understand whether deletion retains or removes the backing volume in your lab.</li>
+    </ol>
+    <div class="kc-code"><div class="kc-code-head"><span>MANIFEST · PVC EXAMPLE (USE A CLASS YOUR CLUSTER PROVIDES)</span><button type="button" data-copy>Copy</button></div><pre><code>apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-data
+  namespace: kube-course
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  # Optional: set only after checking kubectl get storageclass
+  # storageClassName: YOUR_STORAGE_CLASS</code></pre></div>
+    <div class="kc-code"><div class="kc-code-head"><span>COMMANDS · CHECK THE BINDING AND FILE</span><button type="button" data-copy>Copy</button></div><pre><code>kubectl get storageclass
+kubectl apply -f pvc.yaml
+kubectl get pvc -n kube-course -w
+kubectl describe pvc app-data -n kube-course
+kubectl get pv
+kubectl get events -n kube-course --sort-by=.lastTimestamp</code></pre></div>
+    <div class="kc-callout warn"><div>!</div><div><strong>Important:</strong> A PVC does not automatically mean the data is backed up. Persistent storage, snapshots and tested backup/restore are separate responsibilities. Deleting a claim may have consequences based on the PV reclaim policy.</div></div>
+    <div class="kc-verify"><div><strong>VERIFY SUCCESS</strong><p>A PVC is Bound, the Pod can write to the mount, and a replacement Pod can read the same test file.</p></div><div><strong>PHASE DELIVERABLE</strong><p>A PVC manifest, a Pod manifest and a short note explaining StorageClass, PV, PVC, access mode, CSI and reclaim policy.</p></div></div>
+    <div class="kc-check"><input type="checkbox" id="done-05" data-phase="05"><label for="done-05">I created and mounted a PVC and verified data persistence after Pod recreation.</label></div>
+   </section>
+
+   <section class="kc-phase" id="phase-06" style="--phase:#90dfa9">
+    <div class="kc-phase-top"><div><div class="kc-phase-number">PHASE 06 · RELEASE ENGINEERING</div><h3>Application deployment management</h3></div><span class="kc-level">Intermediate → Advanced</span></div>
+    <p class="kc-phase-intro">Manage application releases safely. Learn how different workload controllers behave, how to scale, and how probes help Kubernetes distinguish a running process from a healthy, ready application.</p>
+    <div class="kc-topic-grid">
+     <div class="kc-topic"><strong>Deployment strategies</strong><span>Control how new versions replace old versions</span></div><div class="kc-topic"><strong>Rolling updates</strong><span>Gradually replace existing replicas</span></div><div class="kc-topic"><strong>Rollbacks</strong><span>Return to a previous rollout revision</span></div><div class="kc-topic"><strong>Application scaling</strong><span>Scale replicas and workload capacity</span></div><div class="kc-topic"><strong>HPA / VPA</strong><span>Horizontal replica and vertical resource recommendations/changes</span></div><div class="kc-topic"><strong>DaemonSets</strong><span>Run node-level workloads on selected nodes</span></div><div class="kc-topic"><strong>StatefulSets</strong><span>Stable identity and storage for stateful Pods</span></div><div class="kc-topic"><strong>Jobs / CronJobs</strong><span>Run finite and scheduled tasks</span></div><div class="kc-topic"><strong>Init / sidecars</strong><span>Support application startup and companion processes</span></div><div class="kc-topic"><strong>Health checks</strong><span>Startup, readiness and liveness probes</span></div>
+    </div>
+    <div class="kc-step-title">Step-by-step labs</div>
+    <ol class="kc-steps">
+     <li><strong>Observe a rollout.</strong> Update the image of your Deployment to a second version, run <code>kubectl rollout status</code> and inspect the ReplicaSets created during the update.</li>
+     <li><strong>Rollback deliberately.</strong> Introduce a known bad image tag in a disposable deployment. Observe the failed rollout, inspect events and image-pull errors, then use <code>kubectl rollout undo</code> to restore the prior revision.</li>
+     <li><strong>Compare deployment strategies.</strong> Change <code>maxSurge</code> and <code>maxUnavailable</code> for a RollingUpdate. Read about Recreate and discuss when downtime or application compatibility affects the choice.</li>
+     <li><strong>Scale replicas manually.</strong> Scale from one to three and five replicas. Inspect scheduling and resource consumption. Remember replicas increase capacity only when nodes have capacity and the application can use parallel instances.</li>
+     <li><strong>Configure HPA.</strong> Verify Metrics Server is working, set CPU requests, create an HPA target and generate controlled load. Observe desired/current replicas. Clean up the load generator afterwards.</li>
+     <li><strong>Study VPA separately.</strong> Learn the VPA recommender, updater and admission components. Install VPA only in a disposable cluster using its current upstream instructions; observe recommendations before allowing automated changes.</li>
+     <li><strong>Compare workload controllers.</strong> Create a DaemonSet for a node-level agent, a StatefulSet for stable ordered identities and claims, a Job for a one-time task and a CronJob for a scheduled task.</li>
+     <li><strong>Practise init and sidecar containers.</strong> Add an init container that prepares a shared volume before the main process starts. Add a sidecar to demonstrate a companion function such as log shipping, and inspect both container logs.</li>
+     <li><strong>Configure health probes.</strong> Add a startup probe for slow application initialization, a readiness probe for traffic eligibility and a liveness probe for a stuck process. Observe that readiness removes a Pod from Service endpoints while liveness can trigger a restart.</li>
+    </ol>
+    <div class="kc-code"><div class="kc-code-head"><span>COMMANDS · RELEASE, ROLLBACK AND SCALE</span><button type="button" data-copy>Copy</button></div><pre><code>kubectl set image deployment/web nginx=nginx:1.28 -n kube-course
+kubectl rollout status deployment/web -n kube-course
+kubectl rollout history deployment/web -n kube-course
+kubectl rollout undo deployment/web -n kube-course
+kubectl scale deployment/web --replicas=3 -n kube-course
+kubectl get hpa -n kube-course
+kubectl top pods -n kube-course</code></pre></div>
+    <div class="kc-callout"><div>◎</div><div><strong>Probe design rule:</strong> Readiness answers “should this Pod receive traffic?”, liveness answers “should this container be restarted?” and startup protects slow-starting applications while they initialise. Do not use the same check blindly for all three.</div></div>
+    <div class="kc-verify"><div><strong>VERIFY SUCCESS</strong><p>You can perform a rollout and rollback, explain the main workload controllers and observe HPA metrics where Metrics Server is available.</p></div><div><strong>PHASE DELIVERABLE</strong><p>Versioned Deployment YAML with resource settings, rollout strategy and probes, plus sample manifests for Job, CronJob, StatefulSet and DaemonSet.</p></div></div>
+    <div class="kc-check"><input type="checkbox" id="done-06" data-phase="06"><label for="done-06">I performed a rollout and rollback and tested workload controllers and health probes.</label></div>
+   </section>
+
+   <section class="kc-phase" id="phase-07" style="--phase:#ff9eaa">
+    <div class="kc-phase-top"><div><div class="kc-phase-number">PHASE 07 · ZERO-TRUST HABITS</div><h3>Kubernetes security</h3></div><span class="kc-level">Advanced</span></div>
+    <p class="kc-phase-intro">Learn how identity is authenticated, how permissions are authorised and how workloads can be constrained. Apply least privilege at the namespace, ServiceAccount, container and network layers.</p>
+    <div class="kc-topic-grid">
+     <div class="kc-topic"><strong>Authentication</strong><span>Establish the identity making an API request</span></div><div class="kc-topic"><strong>Authorization</strong><span>Decide whether an identity can perform an action</span></div><div class="kc-topic"><strong>RBAC</strong><span>Role-based API permission model</span></div><div class="kc-topic"><strong>Role / ClusterRole</strong><span>Namespace-scoped or cluster-wide permissions</span></div><div class="kc-topic"><strong>RoleBinding</strong><span>Attach permissions to a user, group or ServiceAccount</span></div><div class="kc-topic"><strong>ServiceAccounts</strong><span>Workload identities for API access</span></div><div class="kc-topic"><strong>SecurityContext</strong><span>Control user, group, capabilities and filesystem access</span></div><div class="kc-topic"><strong>Pod Security Standards</strong><span>Baseline and restricted workload controls</span></div><div class="kc-topic"><strong>NetworkPolicy</strong><span>Restrict allowed Pod traffic</span></div><div class="kc-topic"><strong>Secret management</strong><span>Protect and rotate sensitive configuration</span></div><div class="kc-topic"><strong>TLS certificates</strong><span>Encrypt and authenticate network endpoints</span></div>
+    </div>
+    <div class="kc-step-title">Step-by-step lab · least-privilege ServiceAccount</div>
+    <ol class="kc-steps">
+     <li><strong>Understand kubeconfig identity.</strong> Inspect the active context and user configuration. Learn that authentication material may come from certificates, tokens, exec plugins or cloud identity integrations; protect kubeconfig as a credential.</li>
+     <li><strong>Create a ServiceAccount for a test workload.</strong> Keep it in the course namespace. Do not reuse the default ServiceAccount for every application.</li>
+     <li><strong>Create a least-privilege Role.</strong> Grant only the minimum verbs and resources needed for the exercise, for example read-only access to Pods in the course namespace.</li>
+     <li><strong>Bind the Role.</strong> Create a RoleBinding that names the ServiceAccount as its subject. Understand that a RoleBinding is namespace-scoped.</li>
+     <li><strong>Prove both allow and deny paths.</strong> Use <code>kubectl auth can-i</code> with the ServiceAccount identity to test permitted and prohibited actions. Do not grant cluster-admin merely to make a lab work.</li>
+     <li><strong>Harden a Pod.</strong> Set a non-root user where the image supports it, disallow privilege escalation, drop unnecessary Linux capabilities and consider a read-only root filesystem. Add writable volumes only where required.</li>
+     <li><strong>Apply Pod Security Standards carefully.</strong> Inspect namespace labels and test baseline/restricted controls in a disposable namespace. Fix rejected Pod specifications instead of disabling policy.</li>
+     <li><strong>Test NetworkPolicy.</strong> Restrict ingress to a test Pod, add a targeted allow rule and verify traffic from permitted and blocked Pods. Confirm the CNI enforces NetworkPolicy in your cluster.</li>
+     <li><strong>Protect Secrets and TLS.</strong> Learn that Kubernetes Secret values are base64-encoded in manifests, not automatically encrypted by that fact. Use RBAC, encryption at rest where supported, external secret systems and rotation. Create a demo TLS certificate only for the local lab.</li>
+    </ol>
+    <div class="kc-code"><div class="kc-code-head"><span>MANIFEST · NAMESPACE-SCOPED READ-ONLY ROLE</span><button type="button" data-copy>Copy</button></div><pre><code>apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: pod-reader
+  namespace: kube-course
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: kube-course
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: pod-reader-binding
+  namespace: kube-course
+subjects:
+  - kind: ServiceAccount
+    name: pod-reader
+    namespace: kube-course
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: pod-reader</code></pre></div>
+    <div class="kc-code"><div class="kc-code-head"><span>COMMANDS · VERIFY RBAC PERMISSIONS</span><button type="button" data-copy>Copy</button></div><pre><code>kubectl apply -f rbac.yaml
+kubectl auth can-i list pods -n kube-course --as=system:serviceaccount:kube-course:pod-reader
+kubectl auth can-i delete pods -n kube-course --as=system:serviceaccount:kube-course:pod-reader
+kubectl describe role pod-reader -n kube-course
+kubectl describe rolebinding pod-reader-binding -n kube-course</code></pre></div>
+    <div class="kc-callout warn"><div>!</div><div><strong>Security baseline:</strong> Do not commit real passwords, API tokens, private keys or kubeconfigs. Do not expose Secrets in terminal recordings or screenshots. A demo Secret in this course is only for learning the object mechanics.</div></div>
+    <div class="kc-verify"><div><strong>VERIFY SUCCESS</strong><p>The ServiceAccount can read Pods but cannot delete them; a hardened test Pod starts successfully under the chosen policy.</p></div><div><strong>PHASE DELIVERABLE</strong><p>RBAC YAML, hardened Pod YAML, a NetworkPolicy exercise and a concise application-secret handling checklist.</p></div></div>
+    <div class="kc-check"><input type="checkbox" id="done-07" data-phase="07"><label for="done-07">I tested least-privilege RBAC, workload security settings and a network policy.</label></div>
+   </section>
+
+   <section class="kc-phase" id="phase-08" style="--phase:#d1b3ff">
+    <div class="kc-phase-top"><div><div class="kc-phase-number">PHASE 08 · CLUSTER OPERATIONS</div><h3>Kubernetes administration</h3></div><span class="kc-level">Advanced</span></div>
+    <p class="kc-phase-intro">Develop the operational skills needed by infrastructure and middleware administrators: cluster installation, node maintenance, upgrades, certificates, backup/recovery, availability and resource troubleshooting.</p>
+    <div class="kc-topic-grid">
+     <div class="kc-topic"><strong>kubeadm installation</strong><span>Bootstrap a self-managed Kubernetes cluster</span></div><div class="kc-topic"><strong>Multi-node setup</strong><span>Control plane and worker topology</span></div><div class="kc-topic"><strong>Worker management</strong><span>Node status, labels and capacity</span></div><div class="kc-topic"><strong>Drain / cordon</strong><span>Safely prepare nodes for maintenance</span></div><div class="kc-topic"><strong>Cluster upgrades</strong><span>Plan version changes and compatibility</span></div><div class="kc-topic"><strong>Certificates</strong><span>Inspect expiry and rotate credentials</span></div><div class="kc-topic"><strong>Backup / restore</strong><span>Plan recovery of state and workloads</span></div><div class="kc-topic"><strong>etcd backup</strong><span>Back up the control-plane datastore</span></div><div class="kc-topic"><strong>High availability</strong><span>Reduce control-plane and workload failure risk</span></div><div class="kc-topic"><strong>Troubleshooting</strong><span>Diagnose nodes, scheduling and cluster state</span></div><div class="kc-topic"><strong>Resource management</strong><span>Capacity, quotas and workload requests</span></div>
+    </div>
+    <div class="kc-step-title">Step-by-step practice · divide local and administrator labs</div>
+    <ol class="kc-steps">
+     <li><strong>Start with k3d-safe inspection.</strong> Inspect nodes, node conditions, labels, taints, resource capacity and events. Practise reading <code>kubectl describe node</code> and <code>kubectl get events</code>.</li>
+     <li><strong>Build a separate multi-node VM lab for kubeadm.</strong> Prepare Linux VMs with compatible runtime, networking and system prerequisites. Follow the Kubernetes kubeadm installation process for a supported version and record each step. This is not a command sequence to run inside a normal k3d cluster.</li>
+     <li><strong>Join worker nodes and validate scheduling.</strong> Confirm nodes become Ready, deploy a workload and observe where Pods are scheduled. Practise node labels, taints and tolerations in the disposable cluster.</li>
+     <li><strong>Practise cordon and drain.</strong> In a multi-node disposable lab, cordon a worker to stop new scheduling, drain it to evict eligible workloads, confirm replicas reschedule, perform the maintenance simulation, then uncordon the node.</li>
+     <li><strong>Plan an upgrade.</strong> Read the release and version-skew guidance for your cluster version, review deprecated APIs, back up important data and upgrade one component at a time in the supported sequence. Practise only in a disposable environment first.</li>
+     <li><strong>Inspect certificate lifecycle.</strong> In a kubeadm lab, inspect certificate expiry and learn which certificates are renewed by kubeadm and which may need external handling. Never rotate certificates on a shared cluster as a learning exercise.</li>
+     <li><strong>Understand etcd protection.</strong> Learn the snapshot and restore workflow for a self-managed etcd cluster, including endpoint, certificate, snapshot integrity and restore validation. Use the exact procedure for the deployed etcd version and topology.</li>
+     <li><strong>Design high availability.</strong> Draw a topology with multiple control-plane nodes, a stable API endpoint, resilient worker capacity and storage/network dependencies. Identify single points of failure and test the failure assumptions.</li>
+     <li><strong>Practise troubleshooting and resource governance.</strong> Use node conditions, events, requests/limits, quotas and usage metrics to identify pressure, unschedulable Pods and capacity constraints.</li>
+    </ol>
+    <div class="kc-code"><div class="kc-code-head"><span>COMMANDS · NODE MAINTENANCE (DISPOSABLE MULTI-NODE LAB)</span><button type="button" data-copy>Copy</button></div><pre><code>kubectl get nodes -o wide
+kubectl describe node NODE_NAME
+kubectl cordon NODE_NAME
+kubectl drain NODE_NAME --ignore-daemonsets
+kubectl get pods -A -o wide
+# After simulated maintenance:
+kubectl uncordon NODE_NAME</code></pre></div>
+    <div class="kc-callout warn"><div>!</div><div><strong>Environment boundary:</strong> k3d is excellent for application and workload practice, but this phase's kubeadm bootstrap, host maintenance, control-plane certificate and etcd recovery exercises require a separate self-managed cluster. Do not run the drain/upgrade/restore examples against a cluster that hosts important workloads.</div></div>
+    <div class="kc-verify"><div><strong>VERIFY SUCCESS</strong><p>A workload remains available while a worker is drained in a multi-node lab, and you can explain the backup, upgrade and HA plan.</p></div><div><strong>PHASE DELIVERABLE</strong><p>A node maintenance runbook, a cluster upgrade checklist and an architecture/backup-recovery diagram for the kubeadm lab.</p></div></div>
+    <div class="kc-check"><input type="checkbox" id="done-08" data-phase="08"><label for="done-08">I completed node maintenance in a disposable multi-node cluster and documented upgrade and recovery steps.</label></div>
+   </section>
+
+   <section class="kc-phase" id="phase-09" style="--phase:#71c7ff">
+    <div class="kc-phase-top"><div><div class="kc-phase-number">PHASE 09 · OBSERVABILITY</div><h3>Kubernetes monitoring and logging</h3></div><span class="kc-level">Advanced</span></div>
+    <p class="kc-phase-intro">Combine metrics, logs and events. Learn the difference between infrastructure health and application health, build useful dashboards, alert on symptoms and use evidence to investigate performance problems.</p>
+    <div class="kc-topic-grid">
+     <div class="kc-topic"><strong>Pod / container logs</strong><span>Current and previous container output</span></div><div class="kc-topic"><strong>Kubernetes events</strong><span>Scheduling, image, probe and controller signals</span></div><div class="kc-topic"><strong>Metrics Server</strong><span>Resource metrics for kubectl top and HPA</span></div><div class="kc-topic"><strong>Prometheus</strong><span>Scrape and query time-series metrics</span></div><div class="kc-topic"><strong>Grafana</strong><span>Dashboards and visual analysis</span></div><div class="kc-topic"><strong>Alertmanager</strong><span>Route, group and silence alerts</span></div><div class="kc-topic"><strong>Centralised logging</strong><span>Collect and search workload logs</span></div><div class="kc-topic"><strong>Application monitoring</strong><span>Latency, errors, throughput and saturation</span></div><div class="kc-topic"><strong>Cluster monitoring</strong><span>Nodes, Pods, control plane and capacity</span></div>
+    </div>
+    <div class="kc-step-title">Step-by-step lab · observe a workload end to end</div>
+    <ol class="kc-steps">
+     <li><strong>Start with built-in evidence.</strong> Run <code>kubectl logs</code>, <code>kubectl logs --previous</code>, <code>kubectl describe pod</code> and <code>kubectl get events</code>. Build the habit of collecting timestamps and exact error messages.</li>
+     <li><strong>Enable resource metrics.</strong> Check whether Metrics Server is installed and healthy. Validate with <code>kubectl top nodes</code> and <code>kubectl top pods -A</code>. Understand that these metrics are not a full historical observability system.</li>
+     <li><strong>Install Prometheus and Grafana.</strong> Use Helm and a suitable monitoring chart for your lab. Review the chart values before installation, define resource requests and persist data only if the lab requires it.</li>
+     <li><strong>Validate targets and dashboards.</strong> Confirm scrape targets are healthy, inspect Kubernetes/node/workload metrics and import or create a dashboard. Identify the metric source and label dimensions used by each panel.</li>
+     <li><strong>Create actionable alerts.</strong> Configure a small set of meaningful alerts around availability, restart spikes, resource saturation and target failure. Route notifications through Alertmanager and test the notification path.</li>
+     <li><strong>Add centralised logging.</strong> Deploy a log collector and backend appropriate for your lab, such as Fluent Bit with Loki. Verify logs from multiple Pods can be queried centrally, including namespace, Pod and container metadata.</li>
+     <li><strong>Monitor the application.</strong> Generate a controlled request load and inspect request rate, error rate, latency, CPU and memory. Correlate a sudden metric change with logs and Kubernetes events.</li>
+     <li><strong>Run a performance investigation.</strong> Create a reproducible high-CPU or memory workload in the course namespace. Identify which Pod/container consumes resources, inspect requests/limits and propose a safe mitigation.</li>
+    </ol>
+    <div class="kc-code"><div class="kc-code-head"><span>COMMANDS · FIRST-LINE OBSERVABILITY</span><button type="button" data-copy>Copy</button></div><pre><code>kubectl get pods -A
+kubectl get events -A --sort-by=.lastTimestamp
+kubectl logs deployment/web -n kube-course --tail=100
+kubectl top nodes
+kubectl top pods -A --sort-by=cpu
+kubectl describe pod POD_NAME -n kube-course</code></pre></div>
+    <div class="kc-callout"><div>◎</div><div><strong>Incident investigation loop:</strong> Start with user impact, establish when it began, inspect availability and saturation metrics, correlate logs and events, isolate the affected workload, apply a reversible mitigation and verify recovery.</div></div>
+    <div class="kc-verify"><div><strong>VERIFY SUCCESS</strong><p>Dashboards show node and Pod health, logs are searchable centrally and a test alert reaches the configured receiver.</p></div><div><strong>PHASE DELIVERABLE</strong><p>A Grafana dashboard, alert rule, central log query and short investigation note for one controlled resource incident.</p></div></div>
+    <div class="kc-check"><input type="checkbox" id="done-09" data-phase="09"><label for="done-09">I can use metrics, logs and events together to diagnose a controlled workload issue.</label></div>
+   </section>
+
+   <section class="kc-phase" id="phase-10" style="--phase:#c2a7ff">
+    <div class="kc-phase-top"><div><div class="kc-phase-number">PHASE 10 · PLATFORM TOOLCHAIN</div><h3>Advanced Kubernetes tools</h3></div><span class="kc-level">Advanced</span></div>
+    <p class="kc-phase-intro">Introduce the tools used to package applications, manage environment-specific configuration, automate delivery, provide service-to-service capabilities and recover workloads.</p>
+    <div class="kc-topic-grid">
+     <div class="kc-topic"><strong>Helm</strong><span>Package Kubernetes resources as reusable charts</span></div><div class="kc-topic"><strong>Kustomize</strong><span>Patch and compose plain YAML by environment</span></div><div class="kc-topic"><strong>Argo CD</strong><span>GitOps reconciliation from Git to cluster</span></div><div class="kc-topic"><strong>Prometheus</strong><span>Metrics collection and querying</span></div><div class="kc-topic"><strong>Grafana</strong><span>Dashboards and alert visualisation</span></div><div class="kc-topic"><strong>Istio</strong><span>Service mesh traffic and security capabilities</span></div><div class="kc-topic"><strong>Velero</strong><span>Backup and recovery workflows for cluster resources</span></div><div class="kc-topic"><strong>Terraform</strong><span>Provision supporting infrastructure as code</span></div><div class="kc-topic"><strong>Jenkins</strong><span>Automate build, test and delivery pipelines</span></div>
+    </div>
+    <div class="kc-step-title">Step-by-step integration path</div>
+    <ol class="kc-steps">
+     <li><strong>Package your application with Helm.</strong> Create a chart containing Deployment, Service and configuration templates. Move image tag, replica count, resource values and Service type into <code>values.yaml</code>.</li>
+     <li><strong>Render before installing.</strong> Run <code>helm lint</code>, <code>helm template</code> and <code>helm upgrade --install</code>. Inspect the rendered manifests and release history. Test a values change and roll back the release.</li>
+     <li><strong>Separate environments with Kustomize.</strong> Keep a common base and create overlays for dev/test/prod. Patch replicas, image tags and environment-specific settings without copying every manifest.</li>
+     <li><strong>Introduce GitOps using Argo CD.</strong> Store the desired manifests/chart configuration in Git, register the repository and application path, then observe sync status and drift correction. Make a Git change and confirm the cluster converges to the committed state.</li>
+     <li><strong>Connect CI and CD responsibilities.</strong> Use Jenkins or another pipeline to test code, build an image, scan it, push an immutable tag and update the deployment configuration repository. Let Argo CD reconcile the deployment if using GitOps.</li>
+     <li><strong>Keep observability connected.</strong> Reuse Prometheus and Grafana from Phase 09; add dashboards and alerts for the newly managed application. Avoid deploying multiple copies without a clear reason.</li>
+     <li><strong>Explore Istio in a separate lab.</strong> Learn sidecar/ambient architecture as appropriate to the chosen release, traffic routing, retries, mutual TLS and telemetry. Install the mesh only after understanding its resource and operational footprint.</li>
+     <li><strong>Practise Velero concepts.</strong> Understand what cluster resources and persistent volumes are included in a backup, configure a supported object-storage location in a disposable lab and perform a restore test. A backup without a successful restore test is not proven recovery.</li>
+     <li><strong>Connect Terraform to the platform.</strong> Provision infrastructure such as a network, cluster or registry through code. Keep cluster workload configuration and cloud infrastructure responsibilities clearly separated, and protect Terraform state.</li>
+    </ol>
+    <div class="kc-code"><div class="kc-code-head"><span>COMMANDS · HELM RELEASE WORKFLOW</span><button type="button" data-copy>Copy</button></div><pre><code>helm create web-chart
+helm lint ./web-chart
+helm template web ./web-chart -n kube-course
+helm upgrade --install web ./web-chart -n kube-course --create-namespace
+helm list -n kube-course
+helm history web -n kube-course
+helm rollback web REVISION -n kube-course</code></pre></div>
+    <div class="kc-callout warn"><div>!</div><div><strong>Introduce one platform tool at a time.</strong> Do not install Helm, Argo CD, Istio, Velero and a full monitoring stack simultaneously on a small local machine. Learn each tool's control plane, resource requirements and cleanup path.</div></div>
+    <div class="kc-verify"><div><strong>VERIFY SUCCESS</strong><p>You can package an app with Helm, customise it with Kustomize and deploy a Git-managed version through Argo CD.</p></div><div><strong>PHASE DELIVERABLE</strong><p>A Git repository with chart, overlays and a GitOps application definition, plus a documented CI-to-CD workflow.</p></div></div>
+    <div class="kc-check"><input type="checkbox" id="done-10" data-phase="10"><label for="done-10">I packaged an application and deployed it using a repeatable GitOps workflow.</label></div>
+   </section>
+
+   <section class="kc-phase" id="phase-11" style="--phase:#7dbbff">
+    <div class="kc-phase-top"><div><div class="kc-phase-number">PHASE 11 · MANAGED KUBERNETES</div><h3>Kubernetes with Azure: AKS</h3></div><span class="kc-level">Advanced · Cloud</span></div>
+    <p class="kc-phase-intro">Transfer the skills built locally to Azure Kubernetes Service. Understand the managed control plane and the cloud services that surround a production AKS platform.</p>
+    <div class="kc-topic-grid">
+     <div class="kc-topic"><strong>AKS introduction</strong><span>Managed Kubernetes service and responsibilities</span></div><div class="kc-topic"><strong>AKS architecture</strong><span>Control plane, node pools and Azure integration</span></div><div class="kc-topic"><strong>Cluster creation</strong><span>Resource group, identity, cluster and credentials</span></div><div class="kc-topic"><strong>Node pools</strong><span>System/user pools, sizing and scaling</span></div><div class="kc-topic"><strong>AKS networking</strong><span>Pod/service networking, ingress and connectivity</span></div><div class="kc-topic"><strong>ACR</strong><span>Private image registry and cluster pull permissions</span></div><div class="kc-topic"><strong>Application deployment</strong><span>Deploy and expose workloads on AKS</span></div><div class="kc-topic"><strong>Azure Storage</strong><span>Persistent volume integration</span></div><div class="kc-topic"><strong>Azure Monitor</strong><span>Container insights, metrics, logs and alerts</span></div><div class="kc-topic"><strong>Security</strong><span>Identity, RBAC, network and workload controls</span></div><div class="kc-topic"><strong>Scaling / upgrades</strong><span>Capacity changes and supported version lifecycle</span></div><div class="kc-topic"><strong>Troubleshooting</strong><span>Azure resource and Kubernetes diagnostics</span></div>
+    </div>
+    <div class="kc-step-title">Step-by-step AKS lab · use a small disposable environment</div>
+    <ol class="kc-steps">
+     <li><strong>Plan before provisioning.</strong> Select a test subscription, region, resource group, supported Kubernetes version, node size and network model. Estimate costs and decide a cleanup deadline before creating anything.</li>
+     <li><strong>Authenticate and confirm context.</strong> Use <code>az login</code> and <code>az account show</code>. Select the intended subscription. Use a least-privilege identity and avoid embedding credentials in scripts.</li>
+     <li><strong>Create the AKS cluster.</strong> Create the resource group and a small non-production AKS cluster using the current Azure CLI/portal workflow. Record the cluster name, resource group, node pool configuration and identity settings.</li>
+     <li><strong>Connect kubectl.</strong> Retrieve cluster credentials using the Azure CLI, inspect <code>kubectl config current-context</code> and confirm the target is the test AKS cluster before applying any manifests.</li>
+     <li><strong>Inspect node pools and networking.</strong> Review system and user node pools, autoscaling settings, node labels, virtual network/subnet integration and the chosen outbound/ingress architecture.</li>
+     <li><strong>Integrate Azure Container Registry.</strong> Create or use a test ACR, push a versioned application image and configure the supported identity/permission path for AKS to pull from that registry.</li>
+     <li><strong>Deploy the course application.</strong> Reuse the Deployment, Service, ConfigMap, Secret and Ingress patterns from earlier phases. Confirm readiness, DNS, traffic and image pull behaviour.</li>
+     <li><strong>Attach persistent storage.</strong> Create a PVC using a supported Azure Storage CSI provisioner and StorageClass. Test a write/read cycle and understand the lifecycle of the underlying storage asset.</li>
+     <li><strong>Enable monitoring and security controls.</strong> Review Azure Monitor/Container Insights, logs and alerts. Check cluster access, Azure RBAC/Kubernetes RBAC, network policies and workload identity/security configuration.</li>
+     <li><strong>Test scaling, upgrade planning and recovery.</strong> Scale the workload and node pool in a controlled way. Review supported upgrade paths and disruption budgets. Use AKS diagnostic information when a Pod or node is unhealthy.</li>
+     <li><strong>Delete lab resources.</strong> Remove the AKS cluster and any test registry, disks, public IPs, log workspaces or other billable resources that are no longer required. Verify the resource group is clean.</li>
+    </ol>
+    <div class="kc-code"><div class="kc-code-head"><span>COMMAND FLOW · AZURE CLI (REPLACE PLACEHOLDERS; CHECK CURRENT CLI SYNTAX)</span><button type="button" data-copy>Copy</button></div><pre><code>az login
+az account show
+az account set --subscription SUBSCRIPTION_ID
+az group create --name RG_NAME --location REGION
+# Create a small non-production AKS cluster using current supported options:
+az aks create --resource-group RG_NAME --name AKS_NAME --node-count 1 --generate-ssh-keys
+az aks get-credentials --resource-group RG_NAME --name AKS_NAME
+kubectl config current-context
+kubectl get nodes
+# Clean up when the lab is complete:
+az aks delete --resource-group RG_NAME --name AKS_NAME</code></pre></div>
+    <div class="kc-callout warn"><div>!</div><div><strong>Cost and security guardrail:</strong> AKS, node VMs, disks, registries, public IPs and monitoring workspaces may incur charges. The sample create command is a learning flow, not a production baseline. Confirm region availability, supported versions, networking and pricing before running it; delete all unused resources afterwards.</div></div>
+    <div class="kc-verify"><div><strong>VERIFY SUCCESS</strong><p>You can connect to AKS, pull a private image from ACR, deploy an application, attach storage and inspect logs/metrics.</p></div><div><strong>PHASE DELIVERABLE</strong><p>An AKS architecture diagram, deployment evidence, cost/cleanup checklist and troubleshooting notes for one controlled AKS issue.</p></div></div>
+    <div class="kc-check"><input type="checkbox" id="done-11" data-phase="11"><label for="done-11">I deployed and operated a small AKS lab and removed its unused billable resources.</label></div>
+   </section>
+
+   <section class="kc-phase" id="phase-12" style="--phase:#ffbd73">
+    <div class="kc-phase-top"><div><div class="kc-phase-number">PHASE 12 · INCIDENT RESPONSE</div><h3>Real-time production scenarios</h3></div><span class="kc-level">Advanced · SRE mindset</span></div>
+    <p class="kc-phase-intro">Practise the scenarios listed in the course document. For every incident, follow the same workflow: identify impact, gather evidence, form a hypothesis, test safely, mitigate, verify recovery and document the root cause.</p>
+    <div class="kc-topic-grid">
+     <div class="kc-topic"><strong>CrashLoopBackOff</strong><span>Application starts and repeatedly exits</span></div><div class="kc-topic"><strong>Pod Pending</strong><span>Pod cannot be scheduled or volumes cannot bind</span></div><div class="kc-topic"><strong>ImagePullBackOff</strong><span>Image reference or registry access problem</span></div><div class="kc-topic"><strong>Node NotReady</strong><span>Node health or kubelet/runtime issue</span></div><div class="kc-topic"><strong>Service unavailable</strong><span>Traffic cannot reach healthy backends</span></div><div class="kc-topic"><strong>Application down</strong><span>Service impact and incident coordination</span></div><div class="kc-topic"><strong>High CPU</strong><span>Compute saturation and throttling</span></div><div class="kc-topic"><strong>High memory</strong><span>Memory pressure, OOM and restarts</span></div><div class="kc-topic"><strong>Deployment failure</strong><span>Unhealthy revision and safe rollback</span></div><div class="kc-topic"><strong>Certificate expiry</strong><span>TLS validation and certificate lifecycle</span></div><div class="kc-topic"><strong>Storage failure</strong><span>PVC/PV provisioning, attach and mount issues</span></div><div class="kc-topic"><strong>Cluster failure</strong><span>Control plane, node and dependency recovery</span></div>
+    </div>
+    <div class="kc-step-title">Incident playbook · use this sequence for every scenario</div>
+    <ol class="kc-steps">
+     <li><strong>Confirm the symptom and scope.</strong> Which application, namespace, endpoint and users are affected? When did it start? Is it one Pod, one node or the whole service?</li>
+     <li><strong>Gather read-only evidence first.</strong> Run <code>kubectl get</code>, <code>describe</code>, <code>logs</code>, <code>get events</code> and relevant monitoring queries. Preserve timestamps and recent deployment/configuration changes.</li>
+     <li><strong>Form a testable hypothesis.</strong> Map the evidence to a layer: image, process, configuration, scheduling, storage, networking, identity, node or control plane.</li>
+     <li><strong>Choose the least risky mitigation.</strong> Examples include rollback to a known-good revision, correcting a bad image reference, restoring a missing config, scaling healthy replicas or moving workloads away from an unhealthy node. Avoid deleting resources before understanding their role.</li>
+     <li><strong>Verify recovery from the user path.</strong> Confirm readiness, Service endpoints, HTTP response, latency/error metrics and log health. A Running Pod alone does not prove the application is healthy.</li>
+     <li><strong>Record root cause and prevention.</strong> Write the timeline, evidence, root cause, action taken, recovery proof and preventive follow-up such as alerting, resource sizing, policy or deployment validation.</li>
+    </ol>
+    <div class="kc-step-title">Scenario quick-reference</div>
+    <div class="table-responsive"><table class="table table-sm table-dark table-bordered align-middle mb-3" style="--bs-table-bg:#101d2b;--bs-table-border-color:#2b4055;color:#c9d8e7;font-size:.78rem">
+     <thead><tr><th>Symptom</th><th>First evidence to collect</th><th>Common area to investigate</th></tr></thead>
+     <tbody>
+      <tr><td>CrashLoopBackOff</td><td>Previous logs, exit code, Pod events</td><td>App command, config, probes, permissions, dependencies</td></tr>
+      <tr><td>Pending</td><td>Pod events, PVC status, node capacity</td><td>Requests, taints, affinity, quota, storage binding</td></tr>
+      <tr><td>ImagePullBackOff</td><td>Pod events, image name/tag, pull secret</td><td>Wrong tag, registry reachability, authentication</td></tr>
+      <tr><td>Node NotReady</td><td>Node conditions, events, node metrics</td><td>Kubelet, runtime, disk/memory pressure, network</td></tr>
+      <tr><td>Service unavailable</td><td>Service selector, EndpointSlices, DNS, ingress events</td><td>Labels, readiness, ports, routing, policy</td></tr>
+      <tr><td>High CPU / memory</td><td>Metrics, limits, restarts, application logs</td><td>Load, leak, throttling, requests/limits, capacity</td></tr>
+      <tr><td>Deployment failure</td><td>Rollout status/history, ReplicaSets, Pod events</td><td>Image, probes, config, resources; rollback safely</td></tr>
+      <tr><td>Certificate expiry</td><td>Certificate dates, issuer, TLS handshake</td><td>Renewal, secret reference, trust chain, ingress</td></tr>
+      <tr><td>Storage failure</td><td>PVC/PV events, StorageClass, Pod mount events</td><td>Provisioner, quota, attach/mount, reclaim policy</td></tr>
+      <tr><td>Cluster failure</td><td>API readiness, node conditions, control-plane logs</td><td>Control plane, etcd, networking, dependencies, recovery plan</td></tr>
+     </tbody>
+    </table></div>
+    <div class="kc-code"><div class="kc-code-head"><span>FIRST RESPONSE · READ-ONLY TRIAGE COMMANDS</span><button type="button" data-copy>Copy</button></div><pre><code>kubectl get nodes -o wide
+kubectl get pods -A -o wide
+kubectl get events -A --sort-by=.lastTimestamp
+kubectl describe pod POD_NAME -n NAMESPACE
+kubectl logs POD_NAME -n NAMESPACE --all-containers --tail=200
+kubectl logs POD_NAME -n NAMESPACE --previous
+kubectl get svc,endpointslices,ingress -n NAMESPACE
+kubectl get pv,pvc -A
+kubectl top nodes
+kubectl top pods -A --sort-by=cpu</code></pre></div>
+    <div class="kc-callout"><div>✦</div><div><strong>Production mindset:</strong> Keep a known-good release, backup strategy, dashboard, alert route and rollback runbook ready before an incident. Practise recovery in a lab; do not discover the procedure for the first time during an outage.</div></div>
+    <div class="kc-verify"><div><strong>VERIFY SUCCESS</strong><p>You can diagnose at least one scenario from each major layer and prove service recovery with application-level checks.</p></div><div><strong>PHASE DELIVERABLE</strong><p>At least six incident runbooks with symptoms, evidence, hypotheses, mitigation, validation and prevention steps.</p></div></div>
+    <div class="kc-check"><input type="checkbox" id="done-12" data-phase="12"><label for="done-12">I completed production-style troubleshooting exercises and wrote incident runbooks.</label></div>
+   </section>
+
+   <section class="mt-5" id="study-plan">
+    <div class="kc-section-head"><div class="kicker">Suggested learning timeline</div><h2>A 12-week execution plan</h2><p>Use this schedule as a weekly target. Keep the sequence from the source document and spend at least 60% of your study time doing practical work.</p></div>
+    <div class="kc-week-grid">
+     <div class="kc-week"><b>Week 01</b><strong>Linux, YAML, Docker</strong><span>Revise prerequisites and publish a test image.</span></div>
+     <div class="kc-week"><b>Week 02</b><strong>Kubernetes architecture</strong><span>Inspect k3d components, nodes and API.</span></div>
+     <div class="kc-week"><b>Week 03</b><strong>Pods and Deployments</strong><span>Build, scale, self-heal and configure a workload.</span></div>
+     <div class="kc-week"><b>Week 04</b><strong>Services and networking</strong><span>Practise DNS, NodePort, Ingress and policies.</span></div>
+     <div class="kc-week"><b>Week 05</b><strong>Storage and configuration</strong><span>Work with PVCs, ConfigMaps and Secrets.</span></div>
+     <div class="kc-week"><b>Week 06</b><strong>Security and RBAC</strong><span>Build least-privilege access and hardened Pods.</span></div>
+     <div class="kc-week"><b>Week 07</b><strong>Administration</strong><span>Node maintenance, troubleshooting and recovery plans.</span></div>
+     <div class="kc-week"><b>Week 08</b><strong>Monitoring and logging</strong><span>Prometheus, Grafana, alerts and central logs.</span></div>
+     <div class="kc-week"><b>Week 09</b><strong>Helm and Terraform</strong><span>Package and provision repeatable environments.</span></div>
+     <div class="kc-week"><b>Week 10</b><strong>AKS and Azure</strong><span>Deploy to a small managed Kubernetes lab.</span></div>
+     <div class="kc-week"><b>Week 11</b><strong>Production scenarios</strong><span>Run incident drills and write runbooks.</span></div>
+     <div class="kc-week"><b>Week 12</b><strong>Real-time project</strong><span>Integrate deployment, operations and observability.</span></div>
+    </div>
+   </section>
+
+   <section class="kc-project mt-5" id="capstone">
+    <div class="kc-eyebrow">THE FINAL CHALLENGE</div>
+    <h3 class="mt-2">Build a production-style Java application platform</h3>
+    <p style="color:#a9bed1">Bring the entire course together in one realistic project. Start locally on k3d; document what changes when the same design is deployed to AKS.</p>
+    <div class="row g-4 mt-1">
+     <div class="col-lg-6"><h5 class="text-white">Implementation checklist</h5><ol>
+      <li>Build and tag a Java application container image.</li><li>Deploy the application with three replicas.</li><li>Expose it using a LoadBalancer Service and an Ingress route.</li><li>Use ConfigMaps for non-sensitive settings and Secrets for sensitive values.</li><li>Attach persistent storage to the component that needs durable data.</li><li>Add readiness, liveness and startup probes plus resource requests/limits.</li><li>Configure rolling deployment and prove rollback to the previous revision.</li>
+     </ol></div>
+     <div class="col-lg-6"><h5 class="text-white">Operations and acceptance checks</h5><ol start="8">
+      <li>Deploy Prometheus and Grafana dashboards for cluster and application health.</li><li>Implement centralised logging and search application/container logs.</li><li>Configure useful alerts and test the notification path.</li><li>Write runbooks for CrashLoopBackOff, Pending, image pull and Service failures.</li><li>Demonstrate one resource-pressure investigation and one storage recovery exercise.</li><li>Document a GitOps/CI workflow and AKS deployment differences.</li><li>Provide a cleanup procedure and remove temporary cloud resources after testing.</li>
+     </ol></div>
+    </div>
+    <div class="kc-callout mt-2"><div>★</div><div><strong>Project is complete when:</strong> a reviewer can clone the repository, understand the architecture, deploy the application, access it through the intended route, observe its health, perform a rollback and follow your troubleshooting runbooks without undocumented manual steps.</div></div>
+   </section>
+
+   <section class="mt-5" id="resources">
+    <div class="kc-section-head"><div class="kicker">Continue learning</div><h2>Recommended resources from the course outline</h2><p>Use these as reference material alongside the labs. Treat the lab manifests and notes as your personal knowledge base.</p></div>
+    <div class="kc-resource-grid">
+     <div class="kc-resource"><a href="https://kubernetes.io/docs/" target="_blank" rel="noopener">Kubernetes official documentation ↗</a><p>Reference for Kubernetes objects, concepts, operations and API behaviour.</p></div>
+     <div class="kc-resource"><a href="https://www.linuxfoundation.org/" target="_blank" rel="noopener">Linux Foundation ↗</a><p>Course outline reference: Introduction to Kubernetes learning material.</p></div>
+     <div class="kc-resource"><a href="https://learn.microsoft.com/azure/aks/" target="_blank" rel="noopener">Microsoft Learn · AKS ↗</a><p>Reference for AKS architecture, deployment, management and troubleshooting.</p></div>
+     <div class="kc-resource"><a href="https://www.ibm.com/think/topics/kubernetes" target="_blank" rel="noopener">IBM Kubernetes learning ↗</a><p>Supplementary concepts and learning material for container orchestration.</p></div>
+    </div>
+   </section>
+   <div class="text-center mt-5 pt-4 border-top" style="border-color:#2a4055!important"><p class="mb-2" style="color:#9fb3c8">Finish the course by teaching one concept back to someone else. If you can explain it, deploy it and troubleshoot it, you have learned it.</p><a class="btn btn-outline-light" href="kubernetes-learning-path.html">Back to the 12-phase roadmap</a> <a class="btn btn-primary" href="blogs/kubernetes-configmaps-secrets-k3d.html">Open detailed k3d lab</a></div>
+  </div>
+ </div>
+</main>
+<footer class="footer py-4 mt-4"><div class="container d-flex flex-column flex-md-row justify-content-between gap-2"><small>© 2026 Pratik Argade · Practical DevOps Learning</small><div class="d-flex gap-3"><a href="index.html">Home</a><a href="blog.html">Blog</a><a href="kubernetes-learning-path.html">Roadmap</a></div></div></footer>
+<a href="#top" class="kc-backtop" aria-label="Back to top">↑</a>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+ const boxes=[...document.querySelectorAll('[data-phase]')];
+ const key='kubernetes-course-progress-v1';
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){saved={}}
+ boxes.forEach(box=>{box.checked=Boolean(saved[box.dataset.phase]);box.addEventListener('change',()=>{
+   saved[box.dataset.phase]=box.checked;
+   try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
+   updateProgress();
+ })});
+ function updateProgress(){
+   const done=boxes.filter(b=>b.checked).length;
+   document.getElementById('kcProgressText').textContent=done+' / 12';
+   document.getElementById('kcProgressFill').style.width=(done/12*100)+'%';
+ }
+ document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+   const code=button.closest('.kc-code').querySelector('pre').innerText;
+   const original=button.textContent;
+   try{await navigator.clipboard.writeText(code);button.textContent='Copied!'}
+   catch(e){button.textContent='Select code'}
+   setTimeout(()=>button.textContent=original,1400);
+ }));
+ const links=[...document.querySelectorAll('.kc-sidebar nav a[href^="#phase-"]')];
+ const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{if(entry.isIntersecting){
+       links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+     }});
+   },{rootMargin:'-20% 0px -65% 0px'});
+   sections.forEach(section=>observer.observe(section));
+ }
+ updateProgress();
+})();
+</script>
+</body>
+</html>
