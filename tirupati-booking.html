@@ -15,24 +15,30 @@
     .booking-date{font-size:1.35rem;font-weight:800;color:#ffd479}
     .contact-number{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:.04em}
     .notice{border:1px solid rgba(255,212,121,.3);background:rgba(255,212,121,.08);border-radius:12px;padding:16px}
+    .language-switch{border:1px solid rgba(255,255,255,.45);color:#fff;background:transparent;border-radius:999px;padding:6px 13px;font-weight:600}
+    .language-switch[aria-pressed="true"]{background:#fff;color:#212529}
   </style>
 </head>
 <body>
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
     <div class="container">
       <a class="navbar-brand fw-bold" href="index.html">Pratik Argade</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="migration.html">Cloud Migration</a></li>
-          <li class="nav-item"><a class="nav-link" href="sites.html">Sites</a></li>
-          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="tirupati-booking.html">Tirupati Booking</a></li>
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-i18n="about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="migration.html" data-i18n="migration">Cloud Migration</a></li>
+          <li class="nav-item"><a class="nav-link" href="sites.html" data-i18n="sites">Sites</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html" data-i18n="blog">Blog</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="tirupati-booking.html" data-i18n="booking">Tirupati Booking</a></li>
         </ul>
+        <div class="d-flex gap-2 ms-lg-3 mt-3 mt-lg-0" role="group" aria-label="Choose language">
+          <button type="button" class="language-switch" id="lang-en" aria-pressed="true">English</button>
+          <button type="button" class="language-switch" id="lang-mr" aria-pressed="false">मराठी</button>
+        </div>
       </div>
     </div>
   </nav>
@@ -40,10 +46,10 @@
   <header class="booking-hero text-center">
     <div class="container">
       <div class="booking-icon mb-3">🙏</div>
-      <p class="eyebrow">Govinda Govinda</p>
-      <h1 class="display-5 fw-bold mb-3">Tirupati Balaji Darshan – March 2027</h1>
-      <p class="lead mx-auto" style="max-width:760px">Planning a visit to Lord Venkateswara? Get assistance with railway reservation and guidance for official TTD darshan and accommodation booking.</p>
-      <a class="btn btn-primary btn-lg mt-3" href="https://wa.me/918485076292?text=Namaste%2C%20I%20need%20help%20with%20Tirupati%20March%202027%20booking." target="_blank" rel="noopener">WhatsApp: 8485076292</a>
+      <p class="eyebrow" data-i18n="govinda">Govinda Govinda</p>
+      <h1 class="display-5 fw-bold mb-3" data-i18n="heroTitle">Tirupati Balaji Darshan – March 2027</h1>
+      <p class="lead mx-auto" style="max-width:760px" data-i18n="heroText">Planning a visit to Lord Venkateswara? Get assistance with railway reservation and guidance for official TTD darshan and accommodation booking.</p>
+      <a class="btn btn-primary btn-lg mt-3" id="hero-whatsapp" href="https://wa.me/918485076292?text=Namaste%2C%20I%20need%20help%20with%20Tirupati%20March%202027%20booking." target="_blank" rel="noopener" data-i18n="whatsappTop">WhatsApp: 8485076292</a>
     </div>
   </header>
 
@@ -52,56 +58,124 @@
       <div class="col-md-4">
         <section class="booking-panel">
           <div class="booking-icon mb-3">🚆</div>
-          <h2 class="h4 fw-bold">Railway Ticket Assistance</h2>
-          <p>Assistance with train search and IRCTC reservation for your onward and return journey to Tirupati.</p>
-          <p class="small text-muted mb-0">Train, class, dates and seat availability are subject to IRCTC rules and live availability. A confirmed ticket is not guaranteed.</p>
+          <h2 class="h4 fw-bold" data-i18n="railTitle">Railway Ticket Assistance</h2>
+          <p data-i18n="railText">Assistance with train search and IRCTC reservation for your onward and return journey to Tirupati.</p>
+          <p class="small text-muted mb-0" data-i18n="railNote">Train, class, dates and seat availability are subject to IRCTC rules and live availability. A confirmed ticket is not guaranteed.</p>
         </section>
       </div>
       <div class="col-md-4">
         <section class="booking-panel">
           <div class="booking-icon mb-3">🎫</div>
-          <h2 class="h4 fw-bold">TTD Special Entry Darshan</h2>
-          <p class="booking-date">24 December 2026 · 10:00 AM</p>
-          <p>TTD has announced the release of the ₹300 Special Entry Darshan quota for March 2027 on this date and time.</p>
-          <p class="small text-muted mb-0">Ticket availability is limited and subject to the official TTD portal.</p>
+          <h2 class="h4 fw-bold" data-i18n="darshanTitle">TTD Special Entry Darshan</h2>
+          <p class="booking-date" data-i18n="darshanDate">24 December 2026 · 10:00 AM</p>
+          <p data-i18n="darshanText">TTD has announced the release of the ₹300 Special Entry Darshan quota for March 2027 on this date and time.</p>
+          <p class="small text-muted mb-0" data-i18n="darshanNote">Ticket availability is limited and subject to the official TTD portal.</p>
         </section>
       </div>
       <div class="col-md-4">
         <section class="booking-panel">
           <div class="booking-icon mb-3">🏨</div>
-          <h2 class="h4 fw-bold">Accommodation Guidance</h2>
-          <p class="booking-date">24 December 2026 · 3:00 PM</p>
-          <p>Guidance for the March 2027 accommodation quota in Tirumala and Tirupati.</p>
-          <p class="small text-muted mb-0">Room allotment and availability are controlled by TTD and are not guaranteed.</p>
+          <h2 class="h4 fw-bold" data-i18n="stayTitle">Accommodation Guidance</h2>
+          <p class="booking-date" data-i18n="stayDate">24 December 2026 · 3:00 PM</p>
+          <p data-i18n="stayText">Guidance for the March 2027 accommodation quota in Tirumala and Tirupati.</p>
+          <p class="small text-muted mb-0" data-i18n="stayNote">Room allotment and availability are controlled by TTD and are not guaranteed.</p>
         </section>
       </div>
     </div>
 
     <section class="booking-panel mb-4">
-      <h2 class="h3 fw-bold mb-3">Contact for Booking Assistance</h2>
-      <p>Share your travel dates, number of passengers, preferred train and journey details. We will get in touch to guide you through the booking process.</p>
+      <h2 class="h3 fw-bold mb-3" data-i18n="contactTitle">Contact for Booking Assistance</h2>
+      <p data-i18n="contactText">Share your travel dates, number of passengers, preferred train and journey details. We will get in touch to guide you through the booking process.</p>
       <div class="contact-number mb-3">📞 8485076292</div>
-      <a class="btn btn-success btn-lg me-2 mb-2" href="https://wa.me/918485076292?text=Namaste%2C%20please%20help%20me%20with%20Tirupati%20March%202027%20booking." target="_blank" rel="noopener">Chat on WhatsApp</a>
-      <a class="btn btn-outline-light btn-lg mb-2" href="tel:+918485076292">Call Now</a>
+      <a class="btn btn-success btn-lg me-2 mb-2" id="contact-whatsapp" href="https://wa.me/918485076292?text=Namaste%2C%20please%20help%20me%20with%20Tirupati%20March%202027%20booking." target="_blank" rel="noopener" data-i18n="whatsappChat">Chat on WhatsApp</a>
+      <a class="btn btn-outline-light btn-lg mb-2" href="tel:+918485076292" data-i18n="callNow">Call Now</a>
     </section>
 
     <section class="notice">
-      <h2 class="h5 fw-bold">Important booking information</h2>
+      <h2 class="h5 fw-bold" data-i18n="noticeTitle">Important booking information</h2>
       <ul class="mb-2">
-        <li>TTD darshan tickets and accommodation should be booked only through the official TTD website: <a href="https://ttdevasthanams.ap.gov.in/" target="_blank" rel="noopener">ttdevasthanams.ap.gov.in</a>.</li>
-        <li>Railway reservations are subject to IRCTC's booking window, rules and seat availability.</li>
-        <li>TTD and railway ticket charges are separate. Any assistance/service fee, if applicable, must be disclosed before proceeding.</li>
-        <li>Do not share OTPs, passwords or payment PINs. No ticket or room confirmation can be promised until the official booking is successful.</li>
+        <li data-i18n="notice1">TTD darshan tickets and accommodation should be booked only through the official TTD website: </li>
+        <li data-i18n="notice2">Railway reservations are subject to IRCTC's booking window, rules and seat availability.</li>
+        <li data-i18n="notice3">TTD and railway ticket charges are separate. Any assistance/service fee, if applicable, must be disclosed before proceeding.</li>
+        <li data-i18n="notice4">Do not share OTPs, passwords or payment PINs. No ticket or room confirmation can be promised until the official booking is successful.</li>
       </ul>
-      <p class="small text-muted mb-0">TTD March 2027 release schedule: Special Entry Darshan on 24 December 2026 at 10:00 AM; accommodation on 24 December 2026 at 3:00 PM. Please verify the latest updates on the official TTD portal.</p>
+      <p class="small text-muted mb-0" data-i18n="scheduleNote">TTD March 2027 release schedule: Special Entry Darshan on 24 December 2026 at 10:00 AM; accommodation on 24 December 2026 at 3:00 PM. Please verify the latest updates on the official TTD portal.</p>
     </section>
   </main>
 
   <footer class="footer bg-dark text-white py-4 mt-4">
     <div class="container text-center">
-      <small>© 2026 Pratik Argade · Tirupati Booking Assistance</small>
+      <small data-i18n="footer">© 2026 Pratik Argade · Tirupati Booking Assistance</small>
     </div>
   </footer>
+  <script>
+    const translations = {
+      en: {
+        home:"Home",about:"About",migration:"Cloud Migration",sites:"Sites",blog:"Blog",booking:"Tirupati Booking",govinda:"Govinda Govinda",
+        heroTitle:"Tirupati Balaji Darshan – March 2027",
+        heroText:"Planning a visit to Lord Venkateswara? Get assistance with railway reservation and guidance for official TTD darshan and accommodation booking.",
+        whatsappTop:"WhatsApp: 8485076292",railTitle:"Railway Ticket Assistance",
+        railText:"Assistance with train search and IRCTC reservation for your onward and return journey to Tirupati.",
+        railNote:"Train, class, dates and seat availability are subject to IRCTC rules and live availability. A confirmed ticket is not guaranteed.",
+        darshanTitle:"TTD Special Entry Darshan",darshanDate:"24 December 2026 · 10:00 AM",
+        darshanText:"TTD has announced the release of the ₹300 Special Entry Darshan quota for March 2027 on this date and time.",
+        darshanNote:"Ticket availability is limited and subject to the official TTD portal.",
+        stayTitle:"Accommodation Guidance",stayDate:"24 December 2026 · 3:00 PM",
+        stayText:"Guidance for the March 2027 accommodation quota in Tirumala and Tirupati.",
+        stayNote:"Room allotment and availability are controlled by TTD and are not guaranteed.",
+        contactTitle:"Contact for Booking Assistance",
+        contactText:"Share your travel dates, number of passengers, preferred train and journey details. We will get in touch to guide you through the booking process.",
+        whatsappChat:"Chat on WhatsApp",callNow:"Call Now",noticeTitle:"Important booking information",
+        notice1:"TTD darshan tickets and accommodation should be booked only through the official TTD website:",
+        notice2:"Railway reservations are subject to IRCTC's booking window, rules and seat availability.",
+        notice3:"TTD and railway ticket charges are separate. Any assistance/service fee, if applicable, must be disclosed before proceeding.",
+        notice4:"Do not share OTPs, passwords or payment PINs. No ticket or room confirmation can be promised until the official booking is successful.",
+        scheduleNote:"TTD March 2027 release schedule: Special Entry Darshan on 24 December 2026 at 10:00 AM; accommodation on 24 December 2026 at 3:00 PM. Please verify the latest updates on the official TTD portal.",
+        footer:"© 2026 Pratik Argade · Tirupati Booking Assistance"
+      },
+      mr: {
+        home:"मुख्यपृष्ठ",about:"माझ्याबद्दल",migration:"क्लाउड मायग्रेशन",sites:"वेबसाइट्स",blog:"ब्लॉग",booking:"तिरुपती बुकिंग",govinda:"गोविंदा गोविंदा",
+        heroTitle:"तिरुपती बालाजी दर्शन – मार्च २०२७",
+        heroText:"भगवान व्यंकटेश्वरांच्या दर्शनाला जाण्याचे नियोजन करत आहात? रेल्वे आरक्षणासाठी मदत तसेच अधिकृत TTD दर्शन आणि निवास बुकिंगबाबत मार्गदर्शन मिळवा.",
+        whatsappTop:"व्हॉट्सॲप: 8485076292",railTitle:"रेल्वे तिकीट बुकिंगसाठी मदत",
+        railText:"तिरुपतीला जाण्या-येण्यासाठी ट्रेन शोधणे आणि IRCTC आरक्षण प्रक्रियेसाठी मदत उपलब्ध.",
+        railNote:"ट्रेन, वर्ग, तारखा आणि सीटची उपलब्धता IRCTC चे नियम व प्रत्यक्ष उपलब्धतेवर अवलंबून आहे. कन्फर्म तिकीटाची हमी देता येत नाही.",
+        darshanTitle:"TTD विशेष प्रवेश दर्शन",darshanDate:"२४ डिसेंबर २०२६ · सकाळी १०:०० वाजता",
+        darshanText:"मार्च २०२७ साठी ₹३०० विशेष प्रवेश दर्शनाचा कोटा या दिवशी आणि वेळेत उपलब्ध होणार असल्याचे TTD ने जाहीर केले आहे.",
+        darshanNote:"तिकिटांची संख्या मर्यादित असून उपलब्धता अधिकृत TTD पोर्टलवर अवलंबून आहे.",
+        stayTitle:"निवास बुकिंग मार्गदर्शन",stayDate:"२४ डिसेंबर २०२६ · दुपारी ३:०० वाजता",
+        stayText:"तिरुमला आणि तिरुपती येथील मार्च २०२७ निवास कोट्याबाबत मार्गदर्शन.",
+        stayNote:"खोलीचे वाटप आणि उपलब्धता TTD च्या नियंत्रणात असून त्याची हमी देता येत नाही.",
+        contactTitle:"बुकिंगसाठी संपर्क साधा",
+        contactText:"तुमच्या प्रवासाच्या तारखा, प्रवाशांची संख्या, पसंतीची ट्रेन आणि प्रवासाची माहिती पाठवा. बुकिंग प्रक्रियेबाबत मार्गदर्शन करण्यासाठी आम्ही संपर्क करू.",
+        whatsappChat:"व्हॉट्सॲपवर संदेश पाठवा",callNow:"आता कॉल करा",noticeTitle:"बुकिंगसंबंधी महत्त्वाची माहिती",
+        notice1:"TTD दर्शन तिकीट आणि निवासाचे बुकिंग केवळ अधिकृत TTD वेबसाइटवरूनच करावे:",
+        notice2:"रेल्वे आरक्षण IRCTC ची बुकिंग मुदत, नियम आणि सीट उपलब्धतेनुसार केले जाते.",
+        notice3:"TTD आणि रेल्वे तिकिटांचे शुल्क वेगवेगळे आहे. मदत/सेवा शुल्क असल्यास ते पुढे जाण्यापूर्वी स्पष्ट सांगितले जाईल.",
+        notice4:"OTP, पासवर्ड किंवा पेमेंट PIN कोणालाही देऊ नका. अधिकृत बुकिंग यशस्वी होईपर्यंत तिकीट किंवा खोलीची पुष्टी देता येत नाही.",
+        scheduleNote:"मार्च २०२७ साठी TTD बुकिंग वेळापत्रक: विशेष प्रवेश दर्शन २४ डिसेंबर २०२६ रोजी सकाळी १०:०० वाजता; निवास बुकिंग त्याच दिवशी दुपारी ३:०० वाजता. ताज्या माहितीसाठी अधिकृत TTD पोर्टल तपासा.",
+        footer:"© २०२६ Pratik Argade · तिरुपती बुकिंग मदत"
+      }
+    };
+    const waLinks = {
+      en:"https://wa.me/918485076292?text=Namaste%2C%20I%20need%20help%20with%20Tirupati%20March%202027%20booking.",
+      mr:"https://wa.me/918485076292?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9A%202027%20%E0%A4%A4%E0%A4%BF%E0%A4%B0%E0%A5%81%E0%A4%AA%E0%A4%A4%E0%A5%80%20%E0%A4%AC%E0%A5%81%E0%A4%95%E0%A4%BF%E0%A4%82%E0%A4%97%E0%A4%B8%E0%A4%BE%E0%A4%A0%E0%A5%80%20%E0%A4%AE%E0%A4%A6%E0%A4%A4%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87."
+    };
+    function setLanguage(language) {
+      const dictionary = translations[language];
+      document.documentElement.lang = language === "mr" ? "mr" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (dictionary[key]) element.textContent = dictionary[key];
+      });
+      document.getElementById("hero-whatsapp").href = waLinks[language];
+      document.getElementById("contact-whatsapp").href = waLinks[language];
+      document.getElementById("lang-en").setAttribute("aria-pressed", String(language === "en"));
+      document.getElementById("lang-mr").setAttribute("aria-pressed", String(language === "mr"));
+    }
+    document.getElementById("lang-en").addEventListener("click", () => setLanguage("en"));
+    document.getElementById("lang-mr").addEventListener("click", () => setLanguage("mr"));
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
